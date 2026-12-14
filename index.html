@@ -69,28 +69,29 @@ body{margin:0;background:#e8f0fa;font-family:-apple-system,"Hiragino Sans","Yu G
 
 #fitbox{margin:14px auto}#stage{width:max-content;transform-origin:top left}
 #paper{background:#fff;padding:6mm;box-shadow:0 8px 28px rgba(40,90,150,.2)}
-#sheet{width:190mm;background:#fff;border:.45mm solid #000;font-size:calc(3.6mm*var(--fx,1))}
+#sheet{width:190mm;background:#fff;border:1px solid #000;font-size:calc(3.6mm*var(--fx,1))}
 #sheet input,#sheet select,#sheet textarea{font:inherit;border:0;background:transparent;color:inherit;outline:0;padding:0;border-radius:0}
 #sheet input:focus,#sheet textarea:focus,#sheet select:focus{background:#fff4cc}
-.head{padding:4.5mm 5mm 3mm;border-bottom:.45mm solid #000}
+.head{padding:4.5mm 5mm 3mm;border-bottom:1px solid #000}
 .title{font-size:calc(5.4mm*var(--fx,1));font-weight:bold;letter-spacing:3.2mm;line-height:7mm}
 .row{display:flex;align-items:center;gap:3mm;height:7.5mm;margin-top:1.5mm}
 .row.r1{margin-top:6mm}
 .row b{width:11mm;font-size:calc(3.6mm*var(--fx,1));flex:none;line-height:1;white-space:nowrap}
-.row input{height:6.5mm;line-height:6.5mm;border-bottom:.2mm dotted #666!important;min-width:0}
+.row input{height:6.5mm;line-height:6.5mm;border-bottom:1px dotted #666!important;min-width:0}
 #date{width:42mm;-webkit-appearance:none;appearance:none;text-align:left;display:block}
 #title{flex:1}
 #sheet #author{width:42mm;font-size:calc(3.953mm*var(--fx,1))}
 .au{font-size:calc(3.153mm*var(--fx,1));flex:none;white-space:nowrap}
-.prog{display:flex;height:18mm;border-bottom:.45mm solid #000}
-.prog>div{padding:1.5mm 2mm;border-right:.45mm solid #000;font-weight:bold;white-space:nowrap}
+.prog{display:flex;min-height:18mm;border-bottom:1px solid #000}
+.prog>div{padding:1.5mm 2mm;border-right:1px solid #000;font-weight:bold;white-space:nowrap}
 .prog .p1,.prog .p2{width:35mm;text-align:center}
-.prog select{display:block;margin:1.5mm auto 0;font-size:calc(4.2mm*var(--fx,1));font-weight:normal;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;width:20mm;border-bottom:.2mm dotted #666!important}
-.prog .p3{flex:1;border-right:0;display:flex;flex-direction:column}
-.prog textarea{flex:1;resize:none;font-weight:normal;font-size:calc(3.1mm*var(--fx,1));width:100%;line-height:1.3}
+.prog select{display:block;margin:1.5mm auto 0;font-size:calc(4.2mm*var(--fx,1));font-weight:normal;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;width:20mm;border-bottom:1px dotted #666!important}
+.prog .p3{flex:1;min-width:0;border-right:0;display:flex;flex-direction:column;white-space:normal}
+.prog textarea{flex:1 0 auto;min-height:8mm;overflow:hidden;white-space:pre-wrap;word-break:break-all;resize:none;font-weight:normal;font-size:calc(3.1mm*var(--fx,1));width:100%;line-height:1.3}
 div.g{display:grid;grid-template-columns:1fr 1fr}
-.ph{position:relative;height:59mm;border-top:.45mm solid #000;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f7faff}
-.ph:nth-child(odd),.cap:nth-child(odd){border-right:.45mm solid #000}
+.ph{position:relative;height:59mm;border-top:1px solid #000;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f7faff}
+.ph:nth-child(odd),.cap:nth-child(odd){border-right:1px solid #000}
+.g .ph:nth-child(-n+2){border-top:0}
 .ph img{max-width:100%;max-height:100%;object-fit:contain;display:none}
 .ph.has{background:#fff}.ph.has img{display:block}
 .ph .hint{display:flex;flex-direction:column;align-items:center;gap:1mm;color:#8fa2bd;font-size:calc(3.2mm*var(--fx,1))}
@@ -98,7 +99,7 @@ div.g{display:grid;grid-template-columns:1fr 1fr}
 .ph.has .hint{display:none}
 .ph .x{position:absolute;top:1.5mm;right:1.5mm;width:9mm;height:9mm;border-radius:50%;border:0;background:rgba(27,42,65,.65);color:#fff;font-size:calc(5mm*var(--fx,1));line-height:9mm;padding:0;display:none;cursor:pointer}
 .ph.has .x{display:block}
-.cap{height:9mm;border-top:.45mm solid #000;padding:.8mm 1.5mm}
+.cap{height:9mm;border-top:1px solid #000;padding:.8mm 1.5mm}
 .cap{position:relative}
 #sheet .cap textarea{width:100%;height:100%;resize:none;font-size:calc(3.1mm*var(--fx,1));line-height:1.25;padding-right:7mm}
 #sheet .cap .pre{position:absolute;top:1.2mm;right:1.2mm;width:5.5mm;height:6.6mm;display:flex;align-items:center;justify-content:center;font:inherit;font-size:calc(3.4mm*var(--fx,1));line-height:1;color:#1565c0;background:#e3f0ff;border:.2mm solid #9cc7f3;border-radius:1mm;cursor:pointer;padding:0}
@@ -226,7 +227,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
    ズームの影響を受けないレイアウト幅(clientWidth)だけを基準にする */
 function layoutW(){const c=document.documentElement.clientWidth;return c>0?c:innerWidth}
 let lastFitW=0;
-function fit(force){const lw=layoutW();if(!force&&lw===lastFitW)return;lastFitW=lw;const st=$('#stage'),fb=$('#fitbox');st.style.transform='none';const w=st.offsetWidth,h=st.offsetHeight,k=Math.min(1,(lw-16)/w);st.style.transform='scale('+k+')';fb.style.width=w*k+'px';fb.style.height=h*k+'px';fixText()}
+function fit(force){const lw=layoutW();if(!force&&lw===lastFitW)return;lastFitW=lw;growNote();const st=$('#stage'),fb=$('#fitbox');st.style.transform='none';const w=st.offsetWidth,h=st.offsetHeight,k=Math.min(1,(lw-16)/w);st.style.transform='scale('+k+')';fb.style.width=w*k+'px';fb.style.height=h*k+'px';fixText();growNote();refitHeight()}
 function fixText(){const sh=$('#sheet'),st=$('#stage');sh.style.setProperty('--fx',1);const pr=document.createElement('span');pr.textContent='あああああああああああ';pr.style.cssText='position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font-size:20px';sh.appendChild(pr);const k=st.getBoundingClientRect().width/st.offsetWidth,f=pr.getBoundingClientRect().width/(220*k);pr.remove();if(isFinite(f)&&f>0&&(f>1.08||f<.92))sh.style.setProperty('--fx',(1/f).toFixed(3))}
 addEventListener('load',()=>fit(true));
 /* リサイズは間引き、レイアウト幅が実際に変わったときだけ再計算(ピンチ操作では再計算しない) */
@@ -237,9 +238,29 @@ addEventListener('pageshow',()=>fit(true));
 /* 念のための自己修復:ズームが等倍に戻った時に、表示サイズがずれていたら再フィット */
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{if(Math.abs(visualViewport.scale-1)<.02)fit(true)},200)});
 
+/* 補足欄の高さを文章量に合わせる */
+function growNote(){const t=$('#note');t.style.height='0';t.style.height=t.scrollHeight+'px'}
+function refitHeight(){const st=$('#stage'),m=st.style.transform.match(/scale\(([\d.]+)\)/);$('#fitbox').style.height=st.offsetHeight*(m?+m[1]:1)+'px'}
+$('#note').addEventListener('input',()=>{growNote();refitHeight()});
+
+/* PDF出力時だけ、入力欄を通常の文字表示に置き換える(折り返しと下線のずれを防ぐ) */
+function flattenForPdf(doc){
+  doc.querySelectorAll('#sheet textarea').forEach(t=>{
+    const cs=doc.defaultView.getComputedStyle(t),d=doc.createElement('div');
+    d.textContent=t.value;
+    d.style.cssText='box-sizing:border-box;width:100%;white-space:pre-wrap;word-break:break-all;overflow:hidden;font-weight:normal;font-size:'+cs.fontSize+';line-height:'+cs.lineHeight+';'+(t.id==='note'?'min-height:':'height:')+t.offsetHeight+'px';
+    t.replaceWith(d);
+  });
+  doc.querySelectorAll('#sheet select').forEach(sel=>{
+    const cs=doc.defaultView.getComputedStyle(sel),d=doc.createElement('div');
+    d.textContent=sel.options[sel.selectedIndex]?.text||'－';
+    d.style.cssText='width:20mm;margin:1mm auto 0;padding-bottom:1.6mm;text-align:center;font-weight:normal;line-height:1.2;border-bottom:1px dotted #666;font-size:'+cs.fontSize;
+    sel.replaceWith(d);
+  });
+}
 function render(){
  $('#date').value=cur.date;$('#title').value=cur.title;$('#author').value=cur.author;
- $('#ext').value=cur.ext;$('#int').value=cur.int;$('#note').value=cur.note;
+ $('#ext').value=cur.ext;$('#int').value=cur.int;$('#note').value=cur.note;growNote();refitHeight();
  document.querySelectorAll('.ph.miss').forEach(e=>e.classList.remove('miss'));
  document.querySelectorAll('.ph').forEach(p=>{const d=cur.photos[p.dataset.i];p.classList.toggle('has',!!d.img);p.querySelector('img').src=d.img||''});
  document.querySelectorAll('.cap textarea').forEach(t=>t.value=cur.photos[t.dataset.i].cap);
@@ -370,7 +391,7 @@ async function renderPdfBlob(){
  st.style.transform='none';document.body.classList.add('exporting');
  try{
   await new Promise(r=>setTimeout(r,60));
-  const c=await html2canvas($('#sheet'),{scale:2.5,backgroundColor:'#fff',useCORS:true});
+  const c=await html2canvas($('#sheet'),{scale:2.5,backgroundColor:'#fff',useCORS:true,onclone:flattenForPdf});
   const pdf=new jspdf.jsPDF('p','mm','a4');
   let w=190,h=190*c.height/c.width;if(h>270){w=w*270/h;h=270}
   pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(210-w)/2,12,w,h);
